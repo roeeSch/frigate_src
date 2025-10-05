@@ -61,3 +61,10 @@ class DetectConfig(FrigateBaseModel):
     annotation_offset: int = Field(
         default=0, title="Milliseconds to offset detect annotations by."
     )
+    save_detected_motion: bool = Field(
+        default=False, title="Save images when motion is detected."
+    )
+    save_motion_directory: str = Field(
+        default="/debug/detected_motion",
+        title="Directory to save images when motion is detected.",
+    )

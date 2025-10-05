@@ -1,4 +1,5 @@
 import logging
+import os
 import queue
 import subprocess as sp
 import threading
@@ -972,6 +973,21 @@ def process_frames(
                     detections[selected_object_id]["attributes"].append(
                         attribute.get_tracking_data()
                     )
+
+        # save frames with motion for debugging
+        if camera_config.detect.save_detected_motion and len(motion_boxes) > 0:
+            bgr_frame = cv2.cvtColor(
+                frame,
+                cv2.COLOR_YUV2BGR_I420,
+            )
+            yolo_detected = len(consolidated_detections) > 0
+            directory = camera_config.detect.save_motion_directory
+            if not os.path.exists(directory):
+                os.makedirs(directory)
+            cv2.imwrite(
+                f"{directory}/{camera_config.name}_{frame_time}_yolo_{yolo_detected}.jpg",
+                bgr_frame,
+            )
 
         # debug object tracking
         if False:
